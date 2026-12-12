@@ -13,6 +13,10 @@
    "display_name": "Allied Telesis"
   },
   {
+   "brand": "arista",
+   "display_name": "Arista"
+  },
+  {
    "brand": "aruba",
    "display_name": "Aruba"
   },
@@ -145,8 +149,8 @@
    "display_name": "ZTE"
   }
  ],
- "catalog_version": 1,
- "created": "2026-11-06T14:34:42Z",
+ "catalog_version": 2,
+ "created": "2026-12-12T22:37:45Z",
  "format": 1,
  "templates": [
   {
@@ -321,6 +325,7 @@
    "edition": "free",
    "key": "adva/ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -436,6 +441,96 @@
    "revision": 1
   },
   {
+   "brand_display_name": "Arista",
+   "changelog": [
+    "New in catalog 2 (MikroWizard 2.2): Arista EOS - SSH"
+   ],
+   "content": {
+    "brand": "arista",
+    "commands": {
+     "show_arp": "show arp",
+     "show_config": "show running-config",
+     "show_interfaces": "show ip interface brief",
+     "show_log": "show logging last 50",
+     "show_routing": "show ip route",
+     "show_version": "show version"
+    },
+    "config_mode": {
+     "enter": "configure terminal",
+     "exit": "end",
+     "save": null
+    },
+    "connection": {
+     "default_port_ssh": 22,
+     "default_port_telnet": 23,
+     "protocols": [
+      "ssh"
+     ],
+     "timeout": 30
+    },
+    "diff_exclusions": {
+     "global": [],
+     "show_config": [
+      {
+       "flags": "",
+       "pattern": "^!\\s*Command: show running-config.*$"
+      },
+      {
+       "flags": "i",
+       "pattern": "^!\\s*Startup-config last modified at.*$"
+      },
+      {
+       "flags": "",
+       "pattern": "^!\\s*Time:.*$"
+      }
+     ]
+    },
+    "display_name": "Arista EOS - SSH",
+    "error_patterns": {
+     "patterns": [
+      "%% Invalid",
+      "%% Incomplete",
+      "%% Ambiguous",
+      "%% Error"
+     ]
+    },
+    "os_type": "eos-ssh",
+    "pagination": {
+     "enabled": true,
+     "key": "space",
+     "pattern": "--More--"
+    },
+    "post_disconnect": [],
+    "post_login_commands": [
+     "terminal length 0",
+     "terminal width 32767"
+    ],
+    "pre_connect": [],
+    "pre_logout_commands": [
+     "exit"
+    ],
+    "privilege_escalation": {
+     "command": "enable",
+     "password_prompt": "[Pp]assword:?",
+     "success_pattern": "\\S+#"
+    },
+    "prompt": {
+     "login_pattern": "[Ll]ogin:|Username:",
+     "password_pattern": "Password:",
+     "patterns": [
+      "\\S+#\\s*$",
+      "\\S+>\\s*$"
+     ]
+    },
+    "protocol": "ssh"
+   },
+   "edition": "free",
+   "key": "arista/eos-ssh",
+   "min_app_version": "2.1.2",
+   "previous_hashes": [],
+   "revision": 1
+  },
+  {
    "brand_display_name": "Aruba",
    "changelog": [
     "Initial catalog revision (as installed by MikroWizard 2.1.x)"
@@ -497,6 +592,7 @@
    "edition": "free",
    "key": "aruba/2930f-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -778,6 +874,7 @@
    "edition": "free",
    "key": "avaya/4526-telnet",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -953,6 +1050,7 @@
    "edition": "free",
    "key": "brocade/ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -1017,6 +1115,7 @@
    "edition": "free",
    "key": "calix/axos-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -1183,6 +1282,7 @@
    "edition": "free",
    "key": "ciena/6500-tl1",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -1239,6 +1339,7 @@
    "edition": "free",
    "key": "ciena/6500-tl1-telnet",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -1955,6 +2056,7 @@
    "edition": "free",
    "key": "cisco/ios-ssh-noenable",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -2364,6 +2466,94 @@
    "edition": "free",
    "key": "cisco/ios-telnet-noenable",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
+   "previous_hashes": [],
+   "revision": 1
+  },
+  {
+   "brand_display_name": "Cisco",
+   "changelog": [
+    "New in catalog 2 (MikroWizard 2.2): Cisco IOS-XR - SSH"
+   ],
+   "content": {
+    "brand": "cisco",
+    "commands": {
+     "show_arp": "show arp",
+     "show_config": "show running-config",
+     "show_interfaces": "show ipv4 interface brief",
+     "show_log": "show logging last 50",
+     "show_routing": "show route",
+     "show_version": "show version"
+    },
+    "config_mode": {
+     "commit": "commit",
+     "enter": "configure terminal",
+     "exit": "end",
+     "save": null
+    },
+    "connection": {
+     "default_port_ssh": 22,
+     "default_port_telnet": 23,
+     "protocols": [
+      "ssh"
+     ],
+     "timeout": 30
+    },
+    "diff_exclusions": {
+     "global": [
+      {
+       "flags": "",
+       "pattern": "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+\\d{1,2} \\d\\d:\\d\\d:\\d\\d(\\.\\d+)? [A-Z]{2,5}$"
+      },
+      {
+       "flags": "",
+       "pattern": "^!!\\s*Last configuration change at.*$"
+      }
+     ],
+     "show_config": [
+      {
+       "flags": "i",
+       "pattern": "^Building configuration\\.\\.\\.$"
+      }
+     ]
+    },
+    "display_name": "Cisco IOS-XR - SSH",
+    "error_patterns": {
+     "patterns": [
+      "%% Invalid",
+      "%% Incomplete",
+      "%% Ambiguous",
+      "%% Failed to commit"
+     ]
+    },
+    "os_type": "iosxr-ssh",
+    "pagination": {
+     "enabled": true,
+     "key": "space",
+     "pattern": "--More--"
+    },
+    "post_disconnect": [],
+    "post_login_commands": [
+     "terminal length 0",
+     "terminal width 0"
+    ],
+    "pre_connect": [],
+    "pre_logout_commands": [
+     "exit"
+    ],
+    "privilege_escalation": null,
+    "prompt": {
+     "login_pattern": "Username:",
+     "password_pattern": "Password:",
+     "patterns": [
+      "\\S+#\\s*$"
+     ]
+    },
+    "protocol": "ssh"
+   },
+   "edition": "free",
+   "key": "cisco/iosxr-ssh",
+   "min_app_version": "2.2.0",
    "previous_hashes": [],
    "revision": 1
   },
@@ -2467,6 +2657,7 @@
    "edition": "free",
    "key": "cisco/nxos",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -2572,6 +2763,7 @@
    "edition": "free",
    "key": "cisco/smb-telnet",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -2678,6 +2870,7 @@
    "edition": "free",
    "key": "cisco/wlc-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -2759,6 +2952,7 @@
    "edition": "free",
    "key": "dell/5524-telnet",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -2970,6 +3164,7 @@
    "edition": "free",
    "key": "dell/s4048-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3141,6 +3336,7 @@
    "edition": "free",
    "key": "edge_core/ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3327,6 +3523,7 @@
    "edition": "free",
    "key": "fortinet/banner",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3402,6 +3599,7 @@
    "edition": "free",
    "key": "fortinet/non-vdom",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3478,6 +3676,7 @@
    "edition": "free",
    "key": "fortinet/noninteractive",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3553,6 +3752,7 @@
    "edition": "free",
    "key": "fortinet/vdom",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3608,6 +3808,7 @@
    "edition": "free",
    "key": "generic/generic",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3645,6 +3846,7 @@
    "edition": "pro",
    "key": "generic/vnc-console",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3853,6 +4055,7 @@
    "edition": "free",
    "key": "hp/a5120-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -3934,6 +4137,7 @@
    "edition": "free",
    "key": "hp/flexfabric-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -4014,6 +4218,7 @@
    "edition": "free",
    "key": "hp/h3c-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -4095,6 +4300,7 @@
    "edition": "free",
    "key": "hp/procurve-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -4176,6 +4382,7 @@
    "edition": "free",
    "key": "hp/procurve-ssh-v2",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -4257,6 +4464,7 @@
    "edition": "free",
    "key": "hp/procurve-telnet",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -4706,6 +4914,7 @@
    "edition": "free",
    "key": "juniper/junos-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5136,6 +5345,7 @@
    "edition": "free",
    "key": "mikrotik/routeros",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5219,6 +5429,7 @@
    "edition": "free",
    "key": "mikrotik/routeros-banner",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5303,6 +5514,7 @@
    "edition": "free",
    "key": "mikrotik/routeros-noninteractive",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5386,6 +5598,7 @@
    "edition": "free",
    "key": "mikrotik/routeros-v2",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5446,6 +5659,7 @@
    "edition": "free",
    "key": "nvidia/ib-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5510,6 +5724,7 @@
    "edition": "free",
    "key": "paloalto/panos-9x",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5574,6 +5789,7 @@
    "edition": "free",
    "key": "paloalto/panos-ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -5961,6 +6177,7 @@
    "edition": "free",
    "key": "rad/ssh",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -6130,6 +6347,7 @@
    "edition": "free",
    "key": "ruckus/ssh-noenable",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -6483,6 +6701,74 @@
   {
    "brand_display_name": "Ubiquiti",
    "changelog": [
+    "New in catalog 2 (MikroWizard 2.2): Ubiquiti EdgeRouter (EdgeOS) - SSH"
+   ],
+   "content": {
+    "brand": "ubiquiti",
+    "commands": {
+     "show_arp": "show arp",
+     "show_config": "show configuration commands",
+     "show_interfaces": "show interfaces",
+     "show_log": "show log tail 50",
+     "show_routing": "show ip route",
+     "show_version": "show version"
+    },
+    "config_mode": {
+     "commit": "commit",
+     "enter": "configure",
+     "exit": "exit",
+     "save": null
+    },
+    "connection": {
+     "default_port_ssh": 22,
+     "default_port_telnet": 23,
+     "protocols": [
+      "ssh"
+     ],
+     "timeout": 30
+    },
+    "diff_exclusions": {},
+    "display_name": "Ubiquiti EdgeRouter (EdgeOS) - SSH",
+    "error_patterns": {
+     "patterns": [
+      "Invalid command",
+      "is not valid",
+      "Commit failed",
+      "Set failed"
+     ]
+    },
+    "os_type": "edgeos-ssh",
+    "pagination": {
+     "enabled": false
+    },
+    "post_disconnect": [],
+    "post_login_commands": [
+     "terminal length 0"
+    ],
+    "pre_connect": [],
+    "pre_logout_commands": [
+     "exit"
+    ],
+    "privilege_escalation": null,
+    "prompt": {
+     "login_pattern": "login:",
+     "password_pattern": "[Pp]assword:",
+     "patterns": [
+      "\\S+@\\S+:\\S*\\$\\s*$",
+      "\\S+@\\S+#\\s*$"
+     ]
+    },
+    "protocol": "ssh"
+   },
+   "edition": "free",
+   "key": "ubiquiti/edgeos-ssh",
+   "min_app_version": "2.2.0",
+   "previous_hashes": [],
+   "revision": 1
+  },
+  {
+   "brand_display_name": "Ubiquiti",
+   "changelog": [
     "Initial catalog revision (as installed by MikroWizard 2.1.x); privilege escalation in the current format"
    ],
    "content": {
@@ -6717,6 +7003,74 @@
    "revision": 1
   },
   {
+   "brand_display_name": "VyOS",
+   "changelog": [
+    "New in catalog 2 (MikroWizard 2.2): VyOS - SSH v2"
+   ],
+   "content": {
+    "brand": "vyos",
+    "commands": {
+     "show_arp": "show arp",
+     "show_config": "show configuration commands",
+     "show_interfaces": "show interfaces",
+     "show_log": "show log tail 50",
+     "show_routing": "show ip route",
+     "show_version": "show version"
+    },
+    "config_mode": {
+     "commit": "commit",
+     "enter": "configure",
+     "exit": "exit",
+     "save": null
+    },
+    "connection": {
+     "default_port_ssh": 22,
+     "default_port_telnet": 23,
+     "protocols": [
+      "ssh"
+     ],
+     "timeout": 30
+    },
+    "diff_exclusions": {},
+    "display_name": "VyOS - SSH v2",
+    "error_patterns": {
+     "patterns": [
+      "Invalid command",
+      "is not valid",
+      "Commit failed",
+      "Set failed"
+     ]
+    },
+    "os_type": "ssh-v2",
+    "pagination": {
+     "enabled": false
+    },
+    "post_disconnect": [],
+    "post_login_commands": [
+     "set terminal length 0"
+    ],
+    "pre_connect": [],
+    "pre_logout_commands": [
+     "exit"
+    ],
+    "privilege_escalation": null,
+    "prompt": {
+     "login_pattern": "login:",
+     "password_pattern": "[Pp]assword:",
+     "patterns": [
+      "\\S+@\\S+:\\S*\\$\\s*$",
+      "\\S+@\\S+#\\s*$"
+     ]
+    },
+    "protocol": "ssh"
+   },
+   "edition": "free",
+   "key": "vyos/ssh-v2",
+   "min_app_version": "2.2.0",
+   "previous_hashes": [],
+   "revision": 1
+  },
+  {
    "brand_display_name": "Windows",
    "changelog": [
     "Initial catalog revision (as installed by MikroWizard 2.1.x)"
@@ -6763,6 +7117,7 @@
    "edition": "pro",
    "key": "windows/rdp-cad",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -6810,6 +7165,7 @@
    "edition": "pro",
    "key": "windows/rdp-low-bandwidth",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -6853,6 +7209,7 @@
    "edition": "pro",
    "key": "windows/rdp-remoteapp",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },
@@ -6903,6 +7260,7 @@
    "edition": "pro",
    "key": "windows/rdp-standard",
    "min_app_version": "2.1.2",
+   "previous_field_hashes": {},
    "previous_hashes": [],
    "revision": 1
   },

@@ -1,0 +1,67 @@
+{
+  "changelog": [
+    "New in catalog 2 (MikroWizard 2.2): Ubiquiti EdgeRouter (EdgeOS) - SSH"
+  ],
+  "content": {
+    "brand": "ubiquiti",
+    "commands": {
+      "show_arp": "show arp",
+      "show_config": "show configuration commands",
+      "show_interfaces": "show interfaces",
+      "show_log": "show log tail 50",
+      "show_routing": "show ip route",
+      "show_version": "show version"
+    },
+    "config_mode": {
+      "commit": "commit",
+      "enter": "configure",
+      "exit": "exit",
+      "save": null
+    },
+    "connection": {
+      "default_port_ssh": 22,
+      "default_port_telnet": 23,
+      "protocols": [
+        "ssh"
+      ],
+      "timeout": 30
+    },
+    "diff_exclusions": {},
+    "display_name": "Ubiquiti EdgeRouter (EdgeOS) - SSH",
+    "error_patterns": {
+      "patterns": [
+        "Invalid command",
+        "is not valid",
+        "Commit failed",
+        "Set failed"
+      ]
+    },
+    "os_type": "edgeos-ssh",
+    "pagination": {
+      "enabled": false
+    },
+    "post_disconnect": [],
+    "post_login_commands": [
+      "terminal length 0"
+    ],
+    "pre_connect": [],
+    "pre_logout_commands": [
+      "exit"
+    ],
+    "privilege_escalation": null,
+    "prompt": {
+      "login_pattern": "login:",
+      "password_pattern": "[Pp]assword:",
+      "patterns": [
+        "\\S+@\\S+:\\S*\\$\\s*$",
+        "\\S+@\\S+#\\s*$"
+      ]
+    },
+    "protocol": "ssh"
+  },
+  "edition": "free",
+  "key": "ubiquiti/edgeos-ssh",
+  "min_app_version": "2.2.0",
+  "previous_hashes": [],
+  "revision": 1
+}

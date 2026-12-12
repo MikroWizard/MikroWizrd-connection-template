@@ -12,6 +12,10 @@
     "display_name": "Allied Telesis"
   },
   {
+    "brand": "arista",
+    "display_name": "Arista"
+  },
+  {
     "brand": "aruba",
     "display_name": "Aruba"
   },

@@ -38,6 +38,18 @@ KNOWN_FIELDS = IDENTITY_FIELDS + MANAGED_FIELDS + CONTENT_FIELDS
 # Adding a device_templates column: add it to CONTENT_FIELDS here AND in py/libs/template_catalog.py,
 # with the release that adds the column.
 FIELD_MIN_APP_VERSION = {f: "2.1.2" for f in KNOWN_FIELDS}
+# keys inside a field that older servers ignore without error but cannot act on: a template that
+# uses one needs that version (2.2: config_mode.commit, sent before leaving config mode - IOS-XR, VyOS)
+SUBKEY_MIN_APP_VERSION = {("config_mode", "commit"): "2.2.0"}
+
+
+def needed_version(c):
+    """Lowest MikroWizard version that can use template content c (fields and known sub-keys)."""
+    need = [version_tuple(FIELD_MIN_APP_VERSION[f]) for f in c if f in FIELD_MIN_APP_VERSION and c[f] is not None]
+    for (f, k), v in SUBKEY_MIN_APP_VERSION.items():
+        if isinstance(c.get(f), dict) and c[f].get(k):
+            need.append(version_tuple(v))
+    return max(need or [(0,)])
 PRO_PROTOCOLS = ("rdp", "vnc")
 
 
@@ -121,7 +133,8 @@ def export(a):
         os.makedirs(d, exist_ok=True)
         entry = {"key": "{}/{}".format(c["brand"], c["os_type"]), "revision": 1,
                  "edition": "pro" if (c.get("protocol") or "").lower() in PRO_PROTOCOLS else "free",
-                 "min_app_version": "2.1.2", "changelog": ["Initial catalog revision (as installed by MikroWizard 2.1.x)"],
+                 "min_app_version": ".".join(map(str, max(needed_version(c), (2, 1, 2)))),
+                 "changelog": ["Initial catalog revision (as installed by MikroWizard 2.1.x)"],
                  "previous_hashes": [], "content": c}
         with open(os.path.join(d, "{}.json".format(re.sub(r"[^\w.-]", "_", c["os_type"]))), "w") as f:
             json.dump(entry, f, indent=2, sort_keys=True, ensure_ascii=False)
@@ -167,8 +180,7 @@ def validate(catalog):
         for f in IDENTITY_FIELDS + MANAGED_FIELDS + ("protocol",):
             if not c.get(f):
                 errors.append("{}: {} is empty".format(key, f))
-        need = max([version_tuple(FIELD_MIN_APP_VERSION[f]) for f in c if f in FIELD_MIN_APP_VERSION and c[f] is not None]
-                   or [(0,)])
+        need = needed_version(c)
         if version_tuple(t.get("min_app_version")) < need:
             errors.append("{}: min_app_version {} is lower than {} needed by its fields".format(
                 key, t.get("min_app_version"), ".".join(map(str, need))))

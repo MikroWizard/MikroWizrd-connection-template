@@ -1,0 +1,86 @@
+{
+  "changelog": [
+    "New in catalog 2 (MikroWizard 2.2): Cisco IOS-XR - SSH"
+  ],
+  "content": {
+    "brand": "cisco",
+    "commands": {
+      "show_arp": "show arp",
+      "show_config": "show running-config",
+      "show_interfaces": "show ipv4 interface brief",
+      "show_log": "show logging last 50",
+      "show_routing": "show route",
+      "show_version": "show version"
+    },
+    "config_mode": {
+      "commit": "commit",
+      "enter": "configure terminal",
+      "exit": "end",
+      "save": null
+    },
+    "connection": {
+      "default_port_ssh": 22,
+      "default_port_telnet": 23,
+      "protocols": [
+        "ssh"
+      ],
+      "timeout": 30
+    },
+    "diff_exclusions": {
+      "global": [
+        {
+          "flags": "",
+          "pattern": "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+\\d{1,2} \\d\\d:\\d\\d:\\d\\d(\\.\\d+)? [A-Z]{2,5}$"
+        },
+        {
+          "flags": "",
+          "pattern": "^!!\\s*Last configuration change at.*$"
+        }
+      ],
+      "show_config": [
+        {
+          "flags": "i",
+          "pattern": "^Building configuration\\.\\.\\.$"
+        }
+      ]
+    },
+    "display_name": "Cisco IOS-XR - SSH",
+    "error_patterns": {
+      "patterns": [
+        "%% Invalid",
+        "%% Incomplete",
+        "%% Ambiguous",
+        "%% Failed to commit"
+      ]
+    },
+    "os_type": "iosxr-ssh",
+    "pagination": {
+      "enabled": true,
+      "key": "space",
+      "pattern": "--More--"
+    },
+    "post_disconnect": [],
+    "post_login_commands": [
+      "terminal length 0",
+      "terminal width 0"
+    ],
+    "pre_connect": [],
+    "pre_logout_commands": [
+      "exit"
+    ],
+    "privilege_escalation": null,
+    "prompt": {
+      "login_pattern": "Username:",
+      "password_pattern": "Password:",
+      "patterns": [
+        "\\S+#\\s*$"
+      ]
+    },
+    "protocol": "ssh"
+  },
+  "edition": "free",
+  "key": "cisco/iosxr-ssh",
+  "min_app_version": "2.2.0",
+  "previous_hashes": [],
+  "revision": 1
+}
