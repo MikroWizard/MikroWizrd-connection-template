@@ -1,0 +1,6 @@
+mikrowizard-catalog-signing/
+*.pem
+*.key
+dist/*.new
+__pycache__/
+*.pyc

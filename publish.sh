@@ -2,6 +2,7 @@
 # Publish a signed catalog to mikrowizard.com (plugin "MikroWizard Template Catalog").
 #   WP_USER=admin WP_APP_PASSWORD='xxxx xxxx xxxx xxxx' ./publish.sh dist/catalog.json [stable|beta]
 # WP_APP_PASSWORD: Users > Profile > Application Passwords (administrator account).
+
 set -euo pipefail
 CATALOG=${1:?catalog.json}
 CHANNEL=${2:-stable}

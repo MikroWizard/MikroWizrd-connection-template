@@ -80,6 +80,10 @@
     "display_name": "Generic"
   },
   {
+    "brand": "h3c",
+    "display_name": "H3C"
+  },
+  {
     "brand": "hp",
     "display_name": "HP"
   },
@@ -122,6 +126,10 @@
   {
     "brand": "ruckus",
     "display_name": "Ruckus"
+  },
+  {
+    "brand": "ruijie",
+    "display_name": "Ruijie"
   },
   {
     "brand": "siemens",
